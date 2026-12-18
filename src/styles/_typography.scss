@@ -1,0 +1,109 @@
+// Type styles as mixins. Use them on a BEM class in the component's .scss:
+// @use 'styles/typography';  .status-marker__set-number { @include typography.number-md; }
+// This file outputs no CSS by itself.
+
+@mixin display-timer {
+  font-family: var(--app-font);
+  font-size: 72px;
+  line-height: 72px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin display-number {
+  font-family: var(--app-font);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin number-lg {
+  font-family: var(--app-font);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin number-md {
+  font-family: var(--app-font);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin headline {
+  font-family: var(--app-font);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@mixin title-lg {
+  font-family: var(--app-font);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+@mixin title {
+  font-family: var(--app-font);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@mixin body {
+  font-family: var(--app-font);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@mixin body-sm {
+  font-family: var(--app-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@mixin label {
+  font-family: var(--app-font);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@mixin tag {
+  font-family: var(--app-font);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Any number in a list, form field or label
+@mixin num {
+  font-variant-numeric: tabular-nums;
+}
+
+// Unit after a number: 82.5 kg
+@mixin unit {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface-variant);
+  margin-inline-start: var(--app-space-1);
+}

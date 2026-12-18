@@ -1,0 +1,42 @@
+:root {
+  --app-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Set status colours (light, dark). Fill = marker background, on- = icon/label on the fill, -ink = text/icon straight on a surface. */
+  --app-status-complete: light-dark(#11707c, #3fa9b8);
+  --app-on-status-complete: light-dark(#ffffff, #001c21);
+  --app-status-complete-ink: light-dark(#0f6874, #6fd0dc);
+  --app-status-technical: light-dark(#e0782e, #a8521a);
+  --app-on-status-technical: light-dark(#2e1500, #ffe6d4);
+  --app-status-technical-ink: light-dark(#a8500f, #f5a066);
+  --app-status-muscle: light-dark(#f8db78, #fbd27a);
+  --app-on-status-muscle: light-dark(#3a2700, #3a2700);
+  --app-status-muscle-ink: light-dark(#8a5a00, #f2bd4c);
+  --app-status-skip: light-dark(#e6e9e7, #272b2a);
+  --app-on-status-skip: light-dark(#3f4947, #bec9c6);
+  --app-status-skip-ink: light-dark(#5f6664, #9aa4a1);
+
+  /* Spacing (4px grid) */
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 12px;
+  --app-space-4: 16px;
+  --app-space-5: 24px;
+  --app-space-6: 32px;
+  --app-space-7: 48px;
+
+  /* Radius */
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 28px;
+  --app-radius-full: 999px;
+
+  /* Sizes: touch targets, icons, layout */
+  --app-touch-min: 48px;
+  --app-touch-workout: 64px;
+  --app-home-action: 160px;
+  --app-icon-sm: 20px;
+  --app-icon-md: 24px;
+  --app-icon-lg: 32px;
+  --app-content-max: 560px;
+}

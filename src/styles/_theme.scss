@@ -1,0 +1,60 @@
+// Progress — Angular Material 21 theme (Material 3).
+// Every M3 role is pinned to the design system's exact values.
+// Components read them as var(--mat-sys-<role>), e.g. var(--mat-sys-primary).
+@use '@angular/material' as mat;
+
+@mixin theme() {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        // base only; every role is overridden below
+        tertiary: mat.$orange-palette
+      ),
+      typography: (
+        plain-family: 'Manrope',
+        brand-family: 'Manrope',
+        regular-weight: 400,
+        medium-weight: 600,
+        bold-weight: 700
+      ),
+      density: 0
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(#276860, #93d3c7),
+      on-primary: light-dark(#ffffff, #003731),
+      primary-container: light-dark(#aeefe3, #015048),
+      on-primary-container: light-dark(#015048, #aeefe3),
+      secondary: light-dark(#436370, #abcbdb),
+      on-secondary: light-dark(#ffffff, #123441),
+      secondary-container: light-dark(#c6e8f8, #2b4b58),
+      on-secondary-container: light-dark(#2b4b58, #c6e8f8),
+      tertiary: light-dark(#895120, #ffb780),
+      on-tertiary: light-dark(#ffffff, #4e2600),
+      tertiary-container: light-dark(#ffdcc4, #6d3a09),
+      on-tertiary-container: light-dark(#6d3a09, #ffdcc4),
+      error: light-dark(#ba1a1a, #ffb4ab),
+      on-error: light-dark(#ffffff, #690005),
+      error-container: light-dark(#ffdad6, #93000a),
+      on-error-container: light-dark(#93000a, #ffdad6),
+      surface-dim: light-dark(#d8dbd9, #101413),
+      surface: light-dark(#f7faf8, #101413),
+      surface-bright: light-dark(#f7faf8, #363a39),
+      surface-container-lowest: light-dark(#ffffff, #0b0f0e),
+      surface-container-low: light-dark(#f2f4f2, #191c1b),
+      surface-container: light-dark(#eceeec, #1d201f),
+      surface-container-high: light-dark(#e6e9e7, #272b2a),
+      surface-container-highest: light-dark(#e0e3e1, #323534),
+      on-surface: light-dark(#191c1b, #e0e3e1),
+      on-surface-variant: light-dark(#3f4947, #bec9c6),
+      outline: light-dark(#6f7977, #899390),
+      outline-variant: light-dark(#bec9c6, #3f4947),
+      inverse-surface: light-dark(#2d3130, #e0e3e1),
+      inverse-on-surface: light-dark(#eff1ef, #2d3130),
+      inverse-primary: light-dark(#93d3c7, #276860)
+    )
+  );
+}
