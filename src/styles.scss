@@ -1,0 +1,31 @@
+// Global styles — replace the file's content with this (keep any rules of your own below).
+@use 'styles/theme';
+@use 'styles/tokens';
+@use 'styles/typography';
+
+html {
+  color-scheme: light;              // light by default
+  @include theme.theme();
+}
+html.dark {
+  color-scheme: dark;               // add class="dark" on <html> for dark mode
+}
+// Or follow the phone's setting instead of a toggle:
+// html { color-scheme: light dark; }
+
+body {
+  margin: 0;
+  font-family: var(--app-font);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
