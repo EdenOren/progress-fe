@@ -79,6 +79,7 @@ Every feature comes from a story in `../BACKLOG.html` (keys `PRG-<n>`). Story st
 
 - Two long-lived branches: `development` and `master`.
 - One branch per story: `progress/PRG-<n>` (for example `progress/PRG-123`), made from `development`; its PR goes into `development`.
+- Never push to `development` directly: always make a branch and open a PR (GitHub blocks direct pushes).
 - At the end of each sprint, `development` is merged into `master`.
 - Commit message and PR title are one line only: `<type>(<area-in-app>): <main work> [PRG-<n>]`.
   Example: `feat(daily-log): add daily log form [PRG-123]`.
