@@ -4,11 +4,11 @@
 @use 'styles/typography';
 
 html {
-  color-scheme: light;              // light by default
+  color-scheme: light; // light by default
   @include theme.theme();
 }
 html.dark {
-  color-scheme: dark;               // add class="dark" on <html> for dark mode
+  color-scheme: dark; // add class="dark" on <html> for dark mode
 }
 // Or follow the phone's setting instead of a toggle:
 // html { color-scheme: light dark; }
@@ -21,11 +21,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+input[type='number'],
+.mat-mdc-form-field input[inputmode='decimal'] {
+  @include typography.num;
+}
+
 :focus-visible {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -56,11 +56,17 @@ src/app/
 - Never use `any`. Use a real type, or `unknown` and narrow it.
 - Prefer short arrow functions: `(x) => x`, not `(x) => { return x }`.
 - Never nest `pipe`s. Use one flat pipe.
+- Components always use separate files: `.ts`, `.html` and `.scss`. No inline templates or styles.
+- Use enums for fixed sets of values, not string unions. Never put a comma after the last enum item.
+- Use a `Map` for lookups (for example status → icon and label).
+- Put shared interfaces in `shared/models/` and shared enums in `shared/enums/`.
+- Put a component's constants (sizes, limits) in its own `<name>.const.ts` file. No magic numbers.
+- CSS classes use BEM: block = the component name, `block__element`, `block--modifier` (for example `status-marker`, `status-marker__set-number`, `status-marker--skip`). Name classes by what they are, not how they look; put type styles on them with the typography mixins.
 - Class member order: variables, lifecycle hooks, getters, private methods, protected methods, public methods.
 
 ## UI
 
-Follow `docs/DESIGN.md` for all UI work. Use theme roles (`var(--mat-sys-*)`), app tokens (`var(--app-*)`) and the type classes from `src/styles/_typography.scss`; never hard-code colours, spacing or font sizes. Icons are Lucide only (`lucide-angular`).
+Follow `docs/DESIGN.md` for all UI work. Use theme roles (`var(--mat-sys-*)`), app tokens (`var(--app-*)`) and the type mixins from `src/styles/_typography.scss` (`@use 'styles/typography';` then `@include typography.number-md;`); never hard-code colours, spacing or font sizes. Icons are Lucide only (`lucide-angular`).
 
 ## Backlog workflow
 
@@ -77,6 +83,7 @@ Every feature comes from a story in `../BACKLOG.html` (keys `PRG-<n>`). Story st
 
 ## Git: branches, commits and PRs
 
+- Never commit or push without the user's approval. Show what will be committed and ask first.
 - Two long-lived branches: `development` and `master`.
 - One branch per story: `progress/PRG-<n>` (for example `progress/PRG-123`), made from `development`; its PR goes into `development`.
 - Never push to `development` or `master` directly: always make a branch and open a PR (GitHub blocks direct pushes). `development` is the default branch.

@@ -74,7 +74,7 @@ Checked under simulated deuteranopia, protanopia and tritanopia: every pair of f
 
 - Material roles: `src/styles/_theme.scss`, read in components as `var(--mat-sys-<role>)`.
 - Status colours, spacing, radius, sizes: `src/styles/_tokens.scss`, read as `var(--app-<name>)` (e.g. `var(--app-space-4)`, `var(--app-status-muscle)`).
-- Type styles: classes in `src/styles/_typography.scss` (`display-timer`, `headline`, `body-sm`, …).
+- Type styles: mixins in `src/styles/_typography.scss` (`display-timer`, `headline`, `body-sm`, …), included on a BEM class in the component's `.scss`.
 - Never hard-code a hex value, px spacing or font size in a component; use these.
 
 ## Typography

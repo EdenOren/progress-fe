@@ -1,7 +1,7 @@
 import {
   ApplicationConfig,
   importProvidersFrom,
-  provideBrowserGlobalErrorListeners,
+  provideBrowserGlobalErrorListeners
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import {
@@ -25,7 +25,7 @@ import {
   Ruler,
   Scale,
   Timer,
-  X,
+  X
 } from 'lucide-angular';
 
 import { routes } from './app.routes';
@@ -38,13 +38,29 @@ export const appConfig: ApplicationConfig = {
     importProvidersFrom(
       LucideAngularModule.pick({
         // home and workout
-        Dumbbell, NotebookPen, History, Timer, Play, Pause, Check, Plus, Pencil,
-        ListChecks, Flag, X, ChevronRight,
+        Dumbbell,
+        NotebookPen,
+        History,
+        Timer,
+        Play,
+        Pause,
+        Check,
+        Plus,
+        Pencil,
+        ListChecks,
+        Flag,
+        X,
+        ChevronRight,
         // set statuses
-        CircleCheck, ArrowUp, BicepsFlexed, ChevronsRight,
+        CircleCheck,
+        ArrowUp,
+        BicepsFlexed,
+        ChevronsRight,
         // daily log
-        Scale, GlassWater, Ruler,
-      }),
-    ),
-  ],
+        Scale,
+        GlassWater,
+        Ruler
+      })
+    )
+  ]
 };

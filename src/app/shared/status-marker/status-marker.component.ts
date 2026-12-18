@@ -1,53 +1,54 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  InputSignal,
+  Signal
+} from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 
-export type SetStatus = 'complete' | 'technical' | 'muscle' | 'skip' | 'todo';
+import { SetStatus } from '../enums/shared.enum';
+import { IconLabel } from '../models/shared.model';
+import {
+  DEFAULT_MARKER_SIZE,
+  LARGE_ICON_SIZE,
+  LARGE_MARKER_SIZE,
+  SMALL_ICON_SIZE
+} from './status-marker.const';
 
-const META: Record<SetStatus, { icon: string; label: string }> = {
-  complete: { icon: 'circle-check', label: 'Complete' },
-  technical: { icon: 'arrow-up', label: 'Technical failure' },
-  muscle: { icon: 'biceps-flexed', label: 'Muscle failure' },
-  skip: { icon: 'chevrons-right', label: 'Skipped' },
-  todo: { icon: '', label: 'To do' },
-};
+const STATUS_DISPLAY: Map<SetStatus, IconLabel> = new Map<SetStatus, IconLabel>([
+  [SetStatus.Complete, { icon: 'circle-check', label: 'Complete' }],
+  [SetStatus.Technical, { icon: 'arrow-up', label: 'Technical failure' }],
+  [SetStatus.Muscle, { icon: 'biceps-flexed', label: 'Muscle failure' }],
+  [SetStatus.Skip, { icon: 'chevrons-right', label: 'Skipped' }],
+  [SetStatus.Todo, { icon: '', label: 'To do' }]
+]);
 
-/** Round marker showing how a set ended. Always pair it with a visible word somewhere on screen. */
+/** Round marker that shows how a set ended. Always show the status as a word somewhere on the screen too. */
 @Component({
   selector: 'app-status-marker',
   imports: [LucideAngularModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'img',
-    '[attr.aria-label]': 'meta().label',
-    '[class]': '"marker " + status()',
-    '[style.--size.px]': 'size()',
+    '[attr.aria-label]': 'display()?.label',
+    '[class]': '"status-marker status-marker--" + status()',
+    '[style.--size.px]': 'size()'
   },
-  template: `
-    @if (status() === 'todo') {
-      <span class="number-md">{{ setNumber() }}</span>
-    } @else {
-      <lucide-icon [name]="meta().icon" [size]="size() >= 48 ? 24 : 20" />
-    }
-  `,
-  styles: `
-    :host {
-      inline-size: var(--size); block-size: var(--size);
-      border-radius: var(--app-radius-full);
-      display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
-    }
-    :host(.complete)  { background: var(--app-status-complete);  color: var(--app-on-status-complete); }
-    :host(.technical) { background: var(--app-status-technical); color: var(--app-on-status-technical); }
-    :host(.muscle)    { background: var(--app-status-muscle);    color: var(--app-on-status-muscle); }
-    :host(.skip)      { background: var(--app-status-skip);      color: var(--app-on-status-skip);
-                        border: 2px dashed var(--mat-sys-outline); }
-    :host(.todo)      { color: var(--mat-sys-on-surface-variant); border: 2px solid var(--mat-sys-outline); }
-  `,
+  templateUrl: './status-marker.component.html',
+  styleUrl: './status-marker.component.scss'
 })
 export class StatusMarkerComponent {
-  readonly status = input.required<SetStatus>();
-  /** 40 in set rows, 48 in the pre-summary. */
-  readonly size = input(40);
-  /** Shown inside the To do marker. */
-  readonly setNumber = input<number | null>(null);
-  protected readonly meta = computed(() => META[this.status()]);
+  public readonly status: InputSignal<SetStatus> = input.required<SetStatus>();
+  public readonly size: InputSignal<number> = input<number>(DEFAULT_MARKER_SIZE);
+  public readonly setNumber: InputSignal<number | null> = input<number | null>(null);
+
+  protected readonly SetStatus: typeof SetStatus = SetStatus;
+  protected readonly display: Signal<IconLabel | undefined> = computed(() =>
+    STATUS_DISPLAY.get(this.status())
+  );
+  protected readonly iconSize: Signal<number> = computed(() =>
+    this.size() >= LARGE_MARKER_SIZE ? LARGE_ICON_SIZE : SMALL_ICON_SIZE
+  );
 }

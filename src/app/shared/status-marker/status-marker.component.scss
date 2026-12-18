@@ -1,0 +1,41 @@
+@use 'styles/typography';
+
+:host {
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: var(--app-radius-full);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+}
+
+:host(.status-marker--complete) {
+  background: var(--app-status-complete);
+  color: var(--app-on-status-complete);
+}
+
+:host(.status-marker--technical) {
+  background: var(--app-status-technical);
+  color: var(--app-on-status-technical);
+}
+
+:host(.status-marker--muscle) {
+  background: var(--app-status-muscle);
+  color: var(--app-on-status-muscle);
+}
+
+:host(.status-marker--skip) {
+  background: var(--app-status-skip);
+  color: var(--app-on-status-skip);
+  border: 2px dashed var(--mat-sys-outline);
+}
+
+:host(.status-marker--todo) {
+  color: var(--mat-sys-on-surface-variant);
+  border: 2px solid var(--mat-sys-outline);
+}
+
+.status-marker__set-number {
+  @include typography.number-md;
+}

@@ -1,9 +1,8 @@
-:root {
-  --app-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
+// Type styles as mixins. Use them on a BEM class in the component's .scss:
+// @use 'styles/typography';  .status-marker__set-number { @include typography.number-md; }
+// This file outputs no CSS by itself.
 
-/* Use these classes on text. Number styles already have tabular figures. */
-.display-timer {
+@mixin display-timer {
   font-family: var(--app-font);
   font-size: 72px;
   line-height: 72px;
@@ -12,7 +11,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.display-number {
+@mixin display-number {
   font-family: var(--app-font);
   font-size: 48px;
   line-height: 52px;
@@ -21,7 +20,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.number-lg {
+@mixin number-lg {
   font-family: var(--app-font);
   font-size: 28px;
   line-height: 34px;
@@ -30,7 +29,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.number-md {
+@mixin number-md {
   font-family: var(--app-font);
   font-size: 18px;
   line-height: 24px;
@@ -39,7 +38,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.headline {
+@mixin headline {
   font-family: var(--app-font);
   font-size: 28px;
   line-height: 34px;
@@ -47,7 +46,7 @@
   letter-spacing: -0.01em;
 }
 
-.title-lg {
+@mixin title-lg {
   font-family: var(--app-font);
   font-size: 22px;
   line-height: 28px;
@@ -55,7 +54,7 @@
   letter-spacing: 0;
 }
 
-.title {
+@mixin title {
   font-family: var(--app-font);
   font-size: 18px;
   line-height: 24px;
@@ -63,7 +62,7 @@
   letter-spacing: 0;
 }
 
-.body {
+@mixin body {
   font-family: var(--app-font);
   font-size: 16px;
   line-height: 24px;
@@ -71,7 +70,7 @@
   letter-spacing: 0;
 }
 
-.body-sm {
+@mixin body-sm {
   font-family: var(--app-font);
   font-size: 14px;
   line-height: 20px;
@@ -79,7 +78,7 @@
   letter-spacing: 0;
 }
 
-.label {
+@mixin label {
   font-family: var(--app-font);
   font-size: 15px;
   line-height: 20px;
@@ -87,7 +86,7 @@
   letter-spacing: 0.01em;
 }
 
-.tag {
+@mixin tag {
   font-family: var(--app-font);
   font-size: 12px;
   line-height: 16px;
@@ -96,15 +95,13 @@
   text-transform: uppercase;
 }
 
-/* Any number shown in a list, form field or label */
-.num,
-input[type='number'],
-.mat-mdc-form-field input[inputmode='decimal'] {
+// Any number in a list, form field or label
+@mixin num {
   font-variant-numeric: tabular-nums;
 }
 
-/* Units after a number: 82.5 kg */
-.unit {
+// Unit after a number: 82.5 kg
+@mixin unit {
   font-size: 15px;
   font-weight: 600;
   color: var(--mat-sys-on-surface-variant);

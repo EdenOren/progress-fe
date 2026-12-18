@@ -1,4 +1,6 @@
 :root {
+  --app-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
   /* Set status colours (light, dark). Fill = marker background, on- = icon/label on the fill, -ink = text/icon straight on a surface. */
   --app-status-complete: light-dark(#11707c, #3fa9b8);
   --app-on-status-complete: light-dark(#ffffff, #001c21);
