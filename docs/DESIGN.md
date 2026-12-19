@@ -14,7 +14,7 @@ Progress is a personal workout and body log used one-handed on a phone, mid-set,
 
 ## Colour
 
-The palette maps 1:1 onto Material 3 system roles, so each token name is also the `--mat-sys-<name>` variable Angular Material reads. Light is the default theme; dark is the same roles re-toned.
+The palette maps 1:1 onto Material 3 system roles, so each token name is also the `--mat-sys-<name>` variable Angular Material reads. The app follows the system setting for light or dark; dark is the same roles re-toned.
 
 - `surface` is the page; group content on `surface-container-low`; lift a pressed or selected card to `surface-container-high`. Tone does the separating, not shadows or borders.
 - Text is `on-surface`; secondary text and units are `on-surface-variant` (7:1 or better on every surface in both themes).
