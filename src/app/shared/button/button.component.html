@@ -1,0 +1,14 @@
+@let buttonClass = 'button--' + size();
+<button
+  class="button"
+  [class]="buttonClass"
+  [matButton]="appearance()"
+  [type]="type()"
+  [disabled]="disabled()"
+  (click)="onClick()"
+>
+  @if (icon(); as icon) {
+    <app-icon matButtonIcon [name]="icon" [size]="IconSize.Small" />
+  }
+  {{ label() }}
+</button>

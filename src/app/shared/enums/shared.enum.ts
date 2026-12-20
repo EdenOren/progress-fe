@@ -52,3 +52,21 @@ export enum TileColor {
   Primary = 'primary',
   Secondary = 'secondary'
 }
+
+/** Button styles from the design: one filled button per screen, the rest tonal or text. */
+export enum ButtonAppearance {
+  Filled = 'filled',
+  Tonal = 'tonal',
+  Text = 'text'
+}
+
+/** Button heights, the same as the --app-touch-* tokens. */
+export enum ButtonSize {
+  Default = 'default',
+  Large = 'large'
+}
+
+export enum ButtonType {
+  Button = 'button',
+  Submit = 'submit'
+}
