@@ -32,11 +32,10 @@ import {
 } from 'lucide-angular';
 
 import { routes } from './app.routes';
-import {
-  DEFAULT_LANGUAGE,
-  TRANSLATIONS_FILE_TYPE,
-  TRANSLATIONS_PATH
-} from './shared/consts/shared.const';
+
+const DEFAULT_LANGUAGE = 'en';
+const TRANSLATIONS_PATH = '/i18n/';
+const TRANSLATIONS_FILE_TYPE = '.json';
 
 export const appConfig: ApplicationConfig = {
   providers: [
