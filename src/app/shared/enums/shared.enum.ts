@@ -5,3 +5,35 @@ export enum SetStatus {
   Skip = 'skip',
   Todo = 'todo'
 }
+
+
+/** Lucide icon names. Every icon here must also be registered in app.config.ts. */
+export enum Icon {
+  Dumbbell = 'dumbbell',
+  NotebookPen = 'notebook-pen',
+  History = 'history',
+  Timer = 'timer',
+  Play = 'play',
+  Pause = 'pause',
+  Check = 'check',
+  Plus = 'plus',
+  Pencil = 'pencil',
+  ListChecks = 'list-checks',
+  Flag = 'flag',
+  X = 'x',
+  ChevronRight = 'chevron-right',
+  CircleCheck = 'circle-check',
+  ArrowUp = 'arrow-up',
+  BicepsFlexed = 'biceps-flexed',
+  ChevronsRight = 'chevrons-right',
+  Scale = 'scale',
+  GlassWater = 'glass-water',
+  Ruler = 'ruler'
+}
+
+/** Icon sizes in px, the same as the --app-icon-* tokens. */
+export enum IconSize {
+  Small = 20,
+  Medium = 24,
+  Large = 32
+}
