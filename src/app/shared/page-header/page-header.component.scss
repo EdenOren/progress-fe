@@ -1,0 +1,42 @@
+@use 'styles/typography';
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-space-2);
+  margin-block-end: var(--app-space-5);
+}
+
+.page-header__back {
+  flex: none;
+  margin-inline-start: calc(-1 * var(--app-space-3));
+}
+
+.page-header__text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.page-header__title {
+  @include typography.headline;
+  margin: 0;
+}
+
+.page-header__subtitle {
+  @include typography.body-sm;
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.page-header__actions {
+  flex: none;
+  display: flex;
+  gap: var(--app-space-2);
+
+  &:empty {
+    display: none;
+  }
+}

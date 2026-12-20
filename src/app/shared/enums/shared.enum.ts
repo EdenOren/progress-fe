@@ -10,7 +10,7 @@ export enum SetStatus {
 export enum AppRoute {
   Home = '',
   Workouts = 'workouts',
-  Workout = 'workout',
+  Large = 'large',
   Logs = 'logs',
   Log = 'log'
 }
@@ -30,6 +30,7 @@ export enum Icon {
   Flag = 'flag',
   X = 'x',
   ChevronRight = 'chevron-right',
+  ArrowLeft = 'arrow-left',
   CircleCheck = 'circle-check',
   ArrowUp = 'arrow-up',
   BicepsFlexed = 'biceps-flexed',
