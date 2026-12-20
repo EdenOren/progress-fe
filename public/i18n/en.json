@@ -2,6 +2,20 @@
   "APP": {
     "TITLE": "Progress"
   },
+  "HOME": {
+    "GREETING": {
+      "MORNING": "Good morning",
+      "AFTERNOON": "Good afternoon",
+      "EVENING": "Good evening"
+    },
+    "ACTIONS_LABEL": "Main actions",
+    "WORKOUT": {
+      "LABEL": "Workout"
+    },
+    "LOG_DAY": {
+      "LABEL": "Log day"
+    }
+  },
   "SET_STATUS": {
     "COMPLETE": "Complete",
     "TECHNICAL": "Technical failure",

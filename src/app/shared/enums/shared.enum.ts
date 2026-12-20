@@ -6,6 +6,14 @@ export enum SetStatus {
   Todo = 'todo'
 }
 
+/** Path segments of the app routes. */
+export enum AppRoute {
+  Home = '',
+  Workouts = 'workouts',
+  Workout = 'workout',
+  Logs = 'logs',
+  Log = 'log'
+}
 
 /** Lucide icon names. Every icon here must also be registered in app.config.ts. */
 export enum Icon {
@@ -36,4 +44,10 @@ export enum IconSize {
   Small = 20,
   Medium = 24,
   Large = 32
+}
+
+/** Theme container colour of a tile. */
+export enum TileColor {
+  Primary = 'primary',
+  Secondary = 'secondary'
 }

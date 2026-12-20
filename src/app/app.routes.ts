@@ -1,3 +1,12 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { AppRoute } from './shared/enums/shared.enum';
+
+export const routes: Routes = [
+  {
+    path: AppRoute.Home,
+    pathMatch: 'full',
+    loadChildren: () => import('./features/home/routes/home.routes').then((m) => m.HOME_ROUTES)
+  },
+  { path: '**', redirectTo: AppRoute.Home }
+];

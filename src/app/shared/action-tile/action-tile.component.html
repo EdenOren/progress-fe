@@ -1,0 +1,4 @@
+<a class="action-tile" [class]="'action-tile--' + color()" [routerLink]="link()">
+  <app-icon class="action-tile__icon" [name]="icon()" [size]="IconSize.Large" />
+  <span class="action-tile__label">{{ label() }}</span>
+</a>

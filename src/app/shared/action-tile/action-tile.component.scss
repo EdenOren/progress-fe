@@ -1,0 +1,33 @@
+@use 'styles/typography';
+
+.action-tile {
+  min-block-size: var(--app-home-action);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  padding: var(--app-space-4);
+  border-radius: var(--app-radius-lg);
+  text-decoration: none;
+  transition: filter 200ms ease;
+  // The browser's tap highlight is a square box; the :active state below gives the feedback.
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    filter: brightness(0.95);
+  }
+}
+
+.action-tile--primary {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.action-tile--secondary {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.action-tile__label {
+  @include typography.headline;
+}
