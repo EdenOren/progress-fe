@@ -16,6 +16,12 @@
       "LABEL": "Log day"
     }
   },
+  "WORKOUTS": {
+    "TITLE": "Workouts"
+  },
+  "LOG": {
+    "TITLE": "Log day"
+  },
   "SET_STATUS": {
     "COMPLETE": "Complete",
     "TECHNICAL": "Technical failure",
