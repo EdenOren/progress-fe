@@ -1,0 +1,12 @@
+{
+  "APP": {
+    "TITLE": "Progress"
+  },
+  "SET_STATUS": {
+    "COMPLETE": "Complete",
+    "TECHNICAL": "Technical failure",
+    "MUSCLE": "Muscle failure",
+    "SKIP": "Skipped",
+    "TODO": "To do"
+  }
+}
