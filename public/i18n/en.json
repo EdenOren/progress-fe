@@ -3,7 +3,8 @@
     "TITLE": "Progress"
   },
   "COMMON": {
-    "BACK": "Back"
+    "BACK": "Back",
+    "CANCEL": "Cancel"
   },
   "HOME": {
     "GREETING": {

@@ -1,0 +1,15 @@
+@use 'styles/typography';
+
+.confirm-dialog__title {
+  @include typography.title-lg;
+}
+
+.confirm-dialog__message {
+  @include typography.body;
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.confirm-dialog__actions {
+  gap: var(--app-space-2);
+}

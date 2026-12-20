@@ -1,0 +1,18 @@
+<h2 class="confirm-dialog__title" mat-dialog-title>{{ data.title }}</h2>
+@if (data.message) {
+  <mat-dialog-content>
+    <p class="confirm-dialog__message">{{ data.message }}</p>
+  </mat-dialog-content>
+}
+<mat-dialog-actions class="confirm-dialog__actions" align="end">
+  <app-button
+    [label]="data.cancelLabel ?? ('COMMON.CANCEL' | translate)"
+    [appearance]="ButtonAppearance.Text"
+    [mat-dialog-close]="false"
+  />
+  <app-button
+    [label]="data.confirmLabel"
+    [appearance]="ButtonAppearance.Filled"
+    [mat-dialog-close]="true"
+  />
+</mat-dialog-actions>
