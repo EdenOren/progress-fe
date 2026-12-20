@@ -10,7 +10,7 @@ export enum SetStatus {
 export enum AppRoute {
   Home = '',
   Workouts = 'workouts',
-  Large = 'large',
+  Workout = 'workout',
   Logs = 'logs',
   Log = 'log'
 }

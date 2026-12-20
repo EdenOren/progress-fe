@@ -11,7 +11,6 @@ import { MatButton } from '@angular/material/button';
 import { ButtonAppearance, ButtonSize, ButtonType, Icon, IconSize } from '../enums/shared.enum';
 import { IconComponent } from '../icon/icon.component';
 
-/** Text button with an optional icon. Use Filled for only one button per screen. */
 @Component({
   selector: 'app-button',
   imports: [MatButton, IconComponent],

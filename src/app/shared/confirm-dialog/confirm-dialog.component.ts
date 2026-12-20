@@ -12,7 +12,6 @@ import { ButtonComponent } from '../button/button.component';
 import { ButtonAppearance } from '../enums/shared.enum';
 import { ConfirmDialogData } from '../models/shared.model';
 
-/** Asks the user to confirm. Closes with true on confirm and false on cancel. Open it with DialogService. */
 @Component({
   selector: 'app-confirm-dialog',
   imports: [
