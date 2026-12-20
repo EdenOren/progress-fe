@@ -1,7 +1,7 @@
 @use 'styles/typography';
 
 .action-tile {
-  min-block-size: var(--app-home-action);
+  min-block-size: var(--app-tile-min);
   box-sizing: border-box;
   display: flex;
   align-items: center;

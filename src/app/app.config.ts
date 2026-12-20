@@ -8,6 +8,7 @@ import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import {
+  ArrowLeft,
   ArrowUp,
   BicepsFlexed,
   Check,
@@ -67,6 +68,7 @@ export const appConfig: ApplicationConfig = {
         Flag,
         X,
         ChevronRight,
+        ArrowLeft,
         // set statuses
         CircleCheck,
         ArrowUp,

@@ -96,7 +96,7 @@ All spacing is on a 4px grid: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 
 - **Cards:** `surface-container-low`, `radius-md`, `space-4` padding, `space-4` between cards. Inside, `space-2` between stacked lines.
 - **Lists:** rows at least `touch-min` (48px) tall, `space-3` between rows or a hairline `outline-variant` divider, never both.
 - **Thumb zone:** the screen's main action lives in a sticky bottom bar (`surface-container`, `space-4` padding, safe-area inset added). Destructive or rare actions go to the top or behind a menu.
-- **Touch:** `touch-min` 48px for everything; `touch-workout` 64px for Done set, steppers and Skip; the two home actions are at least `home-action` 160px tall and fill the width.
+- **Touch:** `touch-min` 48px for everything; `touch-lg` 64px for Done set, steppers and Skip; the two home actions are at least `tile-min` 160px tall and fill the width.
 - **Motion:** 150 to 250ms standard easing for state changes only. The timer ticks without animation; under reduced motion nothing moves except the digits.
 
 ## Surfaces: what not to do

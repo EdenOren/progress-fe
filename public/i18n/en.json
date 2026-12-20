@@ -2,6 +2,10 @@
   "APP": {
     "TITLE": "Progress"
   },
+  "COMMON": {
+    "BACK": "Back",
+    "CANCEL": "Cancel"
+  },
   "HOME": {
     "GREETING": {
       "MORNING": "Good morning",

@@ -1,0 +1,25 @@
+@use 'styles/typography';
+
+:host {
+  display: inline-flex;
+}
+
+:host(.button--full-width) {
+  display: flex;
+
+  .button {
+    inline-size: 100%;
+  }
+}
+
+.button {
+  @include typography.label;
+  --button-height: var(--app-touch-min);
+  --mat-button-filled-container-height: var(--button-height);
+  --mat-button-tonal-container-height: var(--button-height);
+  --mat-button-text-container-height: var(--button-height);
+}
+
+.button--large {
+  --button-height: var(--app-touch-lg);
+}
