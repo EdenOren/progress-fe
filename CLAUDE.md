@@ -11,6 +11,8 @@ Angular 21 (standalone components, signals), SCSS, Angular Material, reactive fo
 - `npm start`: run the dev server (`ng serve`).
 - `npm run build`: build the app.
 - `npm test`: run the unit tests (Vitest).
+- `npm run lint`: lint the TS and HTML files (angular-eslint).
+- `npm run format`: format `src/` with Prettier (`npm run format:check` only checks).
 
 ## Structure
 
