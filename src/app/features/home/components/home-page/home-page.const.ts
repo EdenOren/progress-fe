@@ -8,13 +8,13 @@ export const HOME_ACTIONS: HomeAction[] = [
     routeId: null,
     icon: Icon.Dumbbell,
     color: TileColor.Primary,
-    label: 'HOME.WORKOUT.LABEL'
+    labelKey: 'HOME.WORKOUT.LABEL'
   },
   {
     route: AppRoute.Log,
     routeId: NEW_ITEM_ID,
     icon: Icon.NotebookPen,
     color: TileColor.Secondary,
-    label: 'HOME.LOG_DAY.LABEL'
+    labelKey: 'HOME.LOG_DAY.LABEL'
   }
 ];
