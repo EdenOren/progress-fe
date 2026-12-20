@@ -1,1 +1,7 @@
-<router-outlet />
+<mat-toolbar class="app__toolbar">
+  <a class="app__title" routerLink="/">{{ 'APP.TITLE' | translate }}</a>
+</mat-toolbar>
+
+<main class="app__content">
+  <router-outlet />
+</main>

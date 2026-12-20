@@ -6,33 +6,34 @@ import {
   InputSignal,
   Signal
 } from '@angular/core';
-import { LucideAngularModule } from 'lucide-angular';
+import { translate } from '@ngx-translate/core';
 
-import { SetStatus } from '../enums/shared.enum';
+import { Icon, IconSize, SetStatus } from '../enums/shared.enum';
+import { IconComponent } from '../icon/icon.component';
 import { IconLabel } from '../models/shared.model';
 import {
+  DEFAULT_MARKER_ICON_SIZE,
   DEFAULT_MARKER_SIZE,
-  LARGE_ICON_SIZE,
-  LARGE_MARKER_SIZE,
-  SMALL_ICON_SIZE
+  LARGE_MARKER_ICON_SIZE,
+  LARGE_MARKER_SIZE
 } from './status-marker.const';
 
 const STATUS_DISPLAY: Map<SetStatus, IconLabel> = new Map<SetStatus, IconLabel>([
-  [SetStatus.Complete, { icon: 'circle-check', label: 'Complete' }],
-  [SetStatus.Technical, { icon: 'arrow-up', label: 'Technical failure' }],
-  [SetStatus.Muscle, { icon: 'biceps-flexed', label: 'Muscle failure' }],
-  [SetStatus.Skip, { icon: 'chevrons-right', label: 'Skipped' }],
-  [SetStatus.Todo, { icon: '', label: 'To do' }]
+  [SetStatus.Complete, { icon: Icon.CircleCheck, label: 'SET_STATUS.COMPLETE' }],
+  [SetStatus.Technical, { icon: Icon.ArrowUp, label: 'SET_STATUS.TECHNICAL' }],
+  [SetStatus.Muscle, { icon: Icon.BicepsFlexed, label: 'SET_STATUS.MUSCLE' }],
+  [SetStatus.Skip, { icon: Icon.ChevronsRight, label: 'SET_STATUS.SKIP' }],
+  [SetStatus.Todo, { icon: null, label: 'SET_STATUS.TODO' }]
 ]);
 
 /** Round marker that shows how a set ended. Always show the status as a word somewhere on the screen too. */
 @Component({
   selector: 'app-status-marker',
-  imports: [LucideAngularModule],
+  imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'img',
-    '[attr.aria-label]': 'display()?.label',
+    '[attr.aria-label]': 'ariaLabel()',
     '[class]': '"status-marker status-marker--" + status()',
     '[style.--size.px]': 'size()'
   },
@@ -44,11 +45,11 @@ export class StatusMarkerComponent {
   public readonly size: InputSignal<number> = input<number>(DEFAULT_MARKER_SIZE);
   public readonly setNumber: InputSignal<number | null> = input<number | null>(null);
 
-  protected readonly SetStatus: typeof SetStatus = SetStatus;
   protected readonly display: Signal<IconLabel | undefined> = computed(() =>
     STATUS_DISPLAY.get(this.status())
   );
-  protected readonly iconSize: Signal<number> = computed(() =>
-    this.size() >= LARGE_MARKER_SIZE ? LARGE_ICON_SIZE : SMALL_ICON_SIZE
+  protected readonly ariaLabel: Signal<string> = translate(() => this.display()?.label ?? '');
+  protected readonly iconSize: Signal<IconSize> = computed(() =>
+    this.size() >= LARGE_MARKER_SIZE ? LARGE_MARKER_ICON_SIZE : DEFAULT_MARKER_ICON_SIZE
   );
 }

@@ -1,4 +1,6 @@
+import { Icon } from '../enums/shared.enum';
+
 export interface IconLabel {
-  icon: string;
+  icon: Icon | null;
   label: string;
 }

@@ -1,0 +1,32 @@
+{
+  "APP": {
+    "TITLE": "Progress"
+  },
+  "HOME": {
+    "GREETING": {
+      "MORNING": "Good morning",
+      "AFTERNOON": "Good afternoon",
+      "EVENING": "Good evening"
+    },
+    "ACTIONS_LABEL": "Main actions",
+    "WORKOUT": {
+      "LABEL": "Workout"
+    },
+    "LOG_DAY": {
+      "LABEL": "Log day"
+    }
+  },
+  "WORKOUTS": {
+    "TITLE": "Workouts"
+  },
+  "LOG": {
+    "TITLE": "Log day"
+  },
+  "SET_STATUS": {
+    "COMPLETE": "Complete",
+    "TECHNICAL": "Technical failure",
+    "MUSCLE": "Muscle failure",
+    "SKIP": "Skipped",
+    "TODO": "To do"
+  }
+}

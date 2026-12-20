@@ -1,5 +1,6 @@
-@if (status() === SetStatus.Todo) {
-  <span class="status-marker__set-number">{{ setNumber() }}</span>
+@let icon = display()?.icon;
+@if (icon) {
+  <app-icon [name]="icon" [size]="iconSize()" />
 } @else {
-  <lucide-icon [name]="display()?.icon" [size]="iconSize()" />
+  <span class="status-marker__set-number">{{ setNumber() }}</span>
 }

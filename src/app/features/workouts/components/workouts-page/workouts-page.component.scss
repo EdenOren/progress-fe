@@ -1,0 +1,6 @@
+@use 'styles/typography';
+
+.workouts-page__title {
+  @include typography.headline;
+  margin: 0;
+}

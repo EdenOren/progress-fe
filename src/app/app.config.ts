@@ -3,7 +3,10 @@ import {
   importProvidersFrom,
   provideBrowserGlobalErrorListeners
 } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import {
   ArrowUp,
   BicepsFlexed,
@@ -30,11 +33,24 @@ import {
 
 import { routes } from './app.routes';
 
+const DEFAULT_LANGUAGE = 'en';
+const TRANSLATIONS_PATH = '/i18n/';
+const TRANSLATIONS_FILE_TYPE = '.json';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // Only the icons registered here can be used in templates (<lucide-icon name="dumbbell" />).
+    provideHttpClient(),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({
+        prefix: TRANSLATIONS_PATH,
+        suffix: TRANSLATIONS_FILE_TYPE
+      }),
+      lang: DEFAULT_LANGUAGE,
+      fallbackLang: DEFAULT_LANGUAGE
+    }),
+    // Only the icons registered here can be used. Keep this list the same as the Icon enum.
     importProvidersFrom(
       LucideAngularModule.pick({
         // home and workout
