@@ -1,0 +1,23 @@
+@use 'styles/typography';
+
+.app__toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--mat-sys-surface);
+}
+
+.app__title {
+  @include typography.title;
+  min-block-size: var(--app-touch-min);
+  display: inline-flex;
+  align-items: center;
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+}
+
+.app__content {
+  max-inline-size: var(--app-content-max);
+  margin-inline: auto;
+  padding: var(--app-space-5) var(--app-space-4) var(--app-space-4);
+}
